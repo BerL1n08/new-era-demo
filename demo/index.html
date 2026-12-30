@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070605">
+<title>New Era | Pulatov.Web</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="icon" href="logo.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+  <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe9b0"/><stop offset=".5" stop-color="#d79b3a"/><stop offset="1" stop-color="#6d4210"/></linearGradient>
+</defs></svg>
+<div class="glow" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<header class="top">
+  <h1 class="brand"><img src="logo.svg" alt="" width="48" height="48"><span class="mark">New Era<small>Pulatov.Web</small></span></h1>
+  <nav class="ticker" id="ticker"></nav>
+  <div class="tools">
+    <button class="btn round" id="bell" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M6 10a6 6 0 0 1 12 0c0 6 2.5 7 2.5 7h-17S6 16 6 10M10 20.5a2.2 2.2 0 0 0 4 0"/></svg></button>
+    <div class="langbox">
+      <button class="btn lang" id="lang" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="langs"></button>
+      <div class="menu" id="langs" role="menu" hidden></div>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="view" id="v-signal">
+  <section class="hero" id="hero" data-v="">
+    <canvas id="candles" aria-hidden="true"></canvas>
+    <img class="ingots" src="gold.webp" alt="" width="875" height="654">
+    <div class="call">
+      <div class="pick">
+        <form class="find" id="find">
+          <input id="symbol" autocomplete="off" spellcheck="false" enterkeyhint="search">
+          <button class="btn tint" data-t="analyze"></button>
+        </form>
+        <div class="seg frames" id="frames" role="group"></div>
+      </div>
+      <div aria-live="polite">
+        <p class="name"><span id="name"></span> <b id="price"></b></p>
+        <p class="word" id="word"></p>
+        <p class="why" id="why"></p>
+        <p class="agree" id="agree" data-t="agree" hidden></p>
+        <button class="btn small tochart" id="tochart" type="button" data-t="open_chart"></button>
+      </div>
+    </div>
+    <aside class="card plan">
+      <h2 data-t="plan"></h2>
+      <p class="side" id="side"></p>
+      <p class="state" id="state"></p>
+      <div class="ladder" id="ladder"></div>
+      <div class="size">
+        <label><span data-t="balance"></span><input id="balance" type="number" min="1" step="any" inputmode="decimal"></label>
+        <label><span data-t="risk"></span><input id="risk" type="number" min="0.01" max="100" step="any" inputmode="decimal"></label>
+        <p><span data-t="lot"></span><output id="lots"></output></p>
+      </div>
+      <div class="earn" id="earn"></div>
+      <button class="btn wide" id="log" data-t="log_trade"></button>
+    </aside>
+    <dl class="glance" id="glance"></dl>
+  </section>
+
+
+  <div class="row three">
+    <section class="card"><h2 data-t="technical"></h2><div id="technical"></div></section>
+    <section class="card"><h2 data-t="frames_title"></h2><div id="allframes" class="allframes"></div></section>
+    <section class="card"><h2 data-t="rates_title"></h2><div id="fundamental"></div></section>
+  </div>
+  <section class="card"><h2 data-t="history_title"></h2><div id="history" class="record"></div></section>
+</div>
+
+
+<div class="view" id="v-chart" hidden>
+  <div class="charthead">
+    <div class="pairs" id="cpairs" role="group"></div>
+    <div class="seg frames" id="cframes" role="group"></div>
+  </div>
+  <section class="card chartbox">
+    <div class="chartbar">
+      <div class="seg" id="charts" role="group"></div>
+      <p class="timer" id="timer" hidden><span data-t="bar_left"></span> <b id="left"></b></p>
+      <button class="btn small" id="zones" aria-pressed="true" data-t="zones"></button>
+      <button class="btn small gear" id="gear"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9M15 4.500v5M9 14.500v5"/></svg></button>
+    </div>
+    <div class="chart" id="chart"></div>
+    <p class="soft hint" id="zonesnote" data-t="zones_note"></p>
+  </section>
+</div>
+
+<div class="view" id="v-journal" hidden>
+  <div class="seg center" id="books" role="group"></div>
+  <div id="book"></div>
+</div>
+
+<div class="view" id="v-lab" hidden>
+  <div class="lab">
+  <section class="card"><form id="labform">
+      <h2 data-t="lab_title"></h2>
+      <p data-t="lab_text"></p>
+      <div class="rules" id="rules"></div>
+      <div class="pair">
+        <label><span data-t="lab_stop"></span><input id="labstop" type="number" min="0.5" max="10" step="0.1" value="2" inputmode="decimal"></label>
+        <label><span data-t="lab_target"></span><input id="labtarget" type="number" min="0.3" max="10" step="0.1" value="1.5" inputmode="decimal"></label>
+      </div>
+      <div class="pair">
+        <label><span data-t="balance"></span><input id="labbalance" type="number" min="1" step="any" inputmode="decimal"></label>
+        <label><span data-t="risk"></span><input id="labrisk" type="number" min="0.01" max="100" step="any" inputmode="decimal"></label>
+      </div>
+      <button class="btn tint wide" id="labrun" data-t="lab_run"></button>
+    </form></section>
+  <div class="labside">
+  <section class="card" id="labcard" hidden><div id="labresult"></div></section>
+  <section class="card shots" id="shots">
+    <div>
+      <h2 data-t="shots_title"></h2>
+      <p data-t="shots_text"></p>
+      <div class="well">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 14V7a2 2 0 0 1 2-2h7M34 5h7a2 2 0 0 1 2 2v7M43 34v7a2 2 0 0 1-2 2h-7M14 43H7a2 2 0 0 1-2-2v-7M15 31V21M15 18v3M15 31v4M12 21h6v10h-6zM24 26V15M24 12v3M21 15h6v11h-6zM24 26v5M33 23V12M33 9v3M30 12h6v11h-6zM33 23v4"/></svg>
+        <strong data-t="drop"></strong>
+        <div class="acts">
+          <button class="btn tint" id="shot" aria-pressed="false"></button>
+          <button class="btn" id="choose" data-t="choose"></button>
+          <input type="file" id="file" accept="image/*" multiple hidden>
+        </div>
+      </div>
+      <p class="soft" id="capnote" data-t="capture_note"></p>
+    </div>
+    <div class="saved"><h2 data-t="shots_saved"></h2><p class="soft" id="shotcount"></p><div class="results" id="results"></div></div>
+  </section>
+  </div>
+  </div>
+</div>
+
+<div class="view" id="v-market" hidden>
+  <div class="pairs" id="pairs" role="group"></div>
+  <div class="row fund">
+    <section class="card"><h2 id="ftitle"></h2><div id="fbody"></div></section>
+    <section class="card"><h2 data-t="calendar_title"></h2><div id="calendar" class="scrolly"></div></section>
+  </div>
+  <section class="card"><h2 data-t="news"></h2><div class="seg newsseg" id="newsseg" role="group"></div><div id="newslist" class="newslist"></div><p class="soft hint" data-t="n_note"></p></section>
+  <section class="card"><h2 data-t="daily"></h2><div id="daily" class="daily"></div></section>
+  <div class="row two">
+    <section class="card"><h2 data-t="macro"></h2><div id="macro"></div></section>
+    <section class="card"><h2 data-t="cot"></h2><div id="cot"></div></section>
+  </div>
+  <div class="row geo">
+    <section class="card"><h2 data-t="money_title"></h2><div id="money"></div></section>
+    <section class="card"><h2 data-t="sessions_title"></h2><div class="map" id="map"><canvas id="world" aria-hidden="true"></canvas></div><ul class="cities" id="cities"></ul></section>
+  </div>
+</div>
+</main>
+
+<nav class="tabs seg" id="tabs"></nav>
+
+<dialog id="box"><form method="dialog" id="boxform"></form></dialog>
+<div class="note" id="note" role="status" hidden></div>
+<script src="i18n.js"></script>
+<script src="lwc.js"></script>
+<script src="indicators.js"></script>
+<script src="demo.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
